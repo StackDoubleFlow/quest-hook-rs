@@ -21,9 +21,9 @@ tracing = { version = "0.1", features = [
     "std",
 ], default-features = false, optional = true }
 tracing-subscriber = { version = "0.3", default-features = false, optional = true }
-tracing-error = { version = "0.1", default-features = false, optional = true }
-paranoid-android = { version = "0.1.2", optional = true }
-thiserror = "1"
+tracing-error = { version = "0.2", default-features = false, optional = true }
+paranoid-android = { version = "0.2", optional = true }
+thiserror = "2"
 
 [target.'cfg(not(target_os = "android"))'.dependencies]
 tracing-subscriber = { version = "0.3", features = [
@@ -34,7 +34,9 @@ tracing-subscriber = { version = "0.3", features = [
 
 [features]
 default = ["util", "cache"]
-unity2019 = ["libil2cpp/unity2019"]
+il2cpp_v31 = ["libil2cpp/il2cpp_v31"]
+il2cpp_v29 = ["libil2cpp/il2cpp_v29"]
+il2cpp_v24 = ["libil2cpp/il2cpp_v24"]
 unity2018 = ["libil2cpp/unity2018"]
 util = ["tracing", "tracing-error", "tracing-subscriber", "paranoid-android"]
 cache = ["libil2cpp/cache"]
